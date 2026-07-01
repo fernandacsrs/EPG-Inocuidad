@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EPG Inocuidad</title>
+</head>
+<body>
+
+<h1>Sistema EPG-Inocuidad</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <p>
+        Temperatura (°C)<br>
+        <input type="number" step="0.1" name="temperatura" required>
+    </p>
+
+    <p>
+        Humedad (%)<br>
+        <input type="number" step="0.1" name="humedad" required>
+    </p>
+
+    <p>
+        Horas de exposición<br>
+        <input type="number" name="tiempo" required>
+    </p>
+
+    <p>
+        Índice de color (1-5)<br>
+        <input type="number" name="color" min="1" max="5" required>
+    </p>
+
+    <button type="submit">
+        Analizar
+    </button>
+
+</form>
+
+<hr>
+
+{% if diagnostico %}
+
+<h2>Resultado</h2>
+
+<p><strong>Diagnóstico:</strong> {{ diagnostico }}</p>
+
+<p><strong>Alerta:</strong> {{ alerta }}</p>
+
+{% endif %}
+
+</body>
+</html>
